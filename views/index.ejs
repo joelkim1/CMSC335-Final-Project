@@ -1,0 +1,22 @@
+<%- include("layout", { title: "Search - Study Spot Finder", body: `
+  <section class="card">
+    <h1>Find study spots in any city</h1>
+    <p class="muted">Search cafes, libraries, coworking spaces, and more (Overpass API).</p>
+
+    ${error ? `<div class="error">${error}</div>` : ""}
+
+    <form method="POST" action="/search" class="form">
+      <label>
+        City
+        <input name="city" placeholder="e.g., College Park" required />
+      </label>
+
+      <label>
+        Keyword (optional)
+        <input name="keyword" placeholder="e.g., Starbucks, quiet, cafe" />
+      </label>
+
+      <button type="submit">Search</button>
+    </form>
+  </section>
+` }) %>

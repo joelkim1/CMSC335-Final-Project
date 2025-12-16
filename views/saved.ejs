@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved - Study Spot Finder</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a class="brand" href="/">Study Spot Finder</a>
+      <nav class="nav">
+        <a href="/">Search</a>
+        <a href="/saved">Saved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Saved spots</h1>
+      <p class="muted">Stored in MongoDB via Mongoose.</p>
+
+      <% if (spots.length === 0) { %>
+        <p>No saved spots yet. Go to <a href="/">Search</a> to add some.</p>
+      <% } else { %>
+        <div class="grid">
+          <% spots.forEach(function(s){ %>
+            <div class="item">
+              <div class="item-title"><%= s.name %></div>
+              <div class="muted small"><%= s.address || "Address not listed" %></div>
+              <div class="muted small"><%= s.city || "" %></div>
+              <% if (s.note) { %>
+                <div class="note">Note: <%= s.note %></div>
+              <% } %>
+              <div class="muted small">(<%= Number(s.lat).toFixed(5) %>, <%= Number(s.lon).toFixed(5) %>)</div>
+
+              <form method="POST" action="/spots/delete">
+                <input type="hidden" name="id" value="<%= s._id %>" />
+                <button class="danger" type="submit">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Uses OpenStreetMap Overpass API + MongoDB (Mongoose).</p>
+  </footer>
+</body>
+</html>
